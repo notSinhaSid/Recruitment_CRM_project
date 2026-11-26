@@ -14,12 +14,27 @@
     @vite('resources/css/app.css')
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 </head>
-<body class="font-sans antialiased" style="background: var(--color-bg); color: var(--color-text);">
-    <div class="min-h-screen flex">
+<body class="font-sans antialiased" style="background: var(--color-bg); color: var(--color-text);"
+      x-data="{ sidebarOpen: false }"
+      @keydown.escape.window="sidebarOpen = false">
+    <div class="min-h-dvh flex">
+
+        {{-- Mobile backdrop --}}
+        <div x-cloak
+             x-show="sidebarOpen"
+             x-transition.opacity.duration.250ms
+             @click="sidebarOpen = false"
+             class="fixed inset-0 z-30 bg-black/40 backdrop-blur-sm lg:hidden"
+             aria-hidden="true"></div>
 
         {{-- Sidebar: uses --color-sidebar (dark) to visually distinguish Super Admin
              context from the tenant app, without the whole page being dark. --}}
-        <aside class="w-64 shrink-0 flex flex-col" style="background: var(--color-sidebar);">
+        <aside id="sa-sidebar"
+               class="fixed inset-y-0 left-0 z-40 w-64 shrink-0 flex flex-col overflow-y-auto
+                      -translate-x-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]
+                      lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0"
+               :class="{ '-translate-x-full': !sidebarOpen }"
+               style="background: var(--color-sidebar);">
             <div class="h-16 flex items-center gap-3 px-6" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
                 <div class="w-8 h-8 rounded-md flex items-center justify-center font-bold text-sm"
                      style="background: var(--color-primary); color: white;">
@@ -29,11 +44,16 @@
                     <p class="text-sm font-semibold leading-none text-white">Recrivo Platform</p>
                     <p class="text-[11px] leading-none mt-1 text-white/40">Super Admin</p>
                 </div>
+                <button type="button" @click="sidebarOpen = false"
+                        class="lg:hidden ml-auto -mr-2 p-2 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition"
+                        aria-label="Close menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
             </div>
 
             <nav class="flex-1 px-3 py-4 space-y-1">
                 <a href="{{ route('super-admin.dashboard') }}"
-                   class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition"
+                   class="flex items-center gap-2.5 px-3 py-2.5 lg:py-2 rounded-md text-sm transition hover:bg-white/5 hover:text-white!"
                    style="{{ request()->routeIs('super-admin.dashboard')
                         ? 'background: rgba(255,255,255,0.08); color: white; font-weight: 500;'
                         : 'color: rgba(255,255,255,0.55);' }}">
@@ -43,7 +63,7 @@
                     Dashboard
                 </a>
                 <a href="{{ route('super-admin.tenants') }}"
-                   class="flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition"
+                   class="flex items-center gap-2.5 px-3 py-2.5 lg:py-2 rounded-md text-sm transition hover:bg-white/5 hover:text-white!"
                    style="{{ request()->routeIs('super-admin.tenants*')
                         ? 'background: rgba(255,255,255,0.08); color: white; font-weight: 500;'
                         : 'color: rgba(255,255,255,0.55);' }}">
@@ -67,9 +87,21 @@
         </aside>
 
         <div class="flex-1 min-w-0">
-            <main class="px-8 py-8 max-w-6xl w-full mx-auto">
+            {{-- Mobile top bar --}}
+            <div class="lg:hidden sticky top-0 z-20 h-14 flex items-center gap-3 px-4 border-b backdrop-blur-md"
+                 style="background: color-mix(in srgb, var(--color-card) 90%, transparent); border-color: var(--color-border);">
+                <button type="button" @click="sidebarOpen = true"
+                        class="-ml-1.5 p-2 rounded-lg transition hover:bg-[var(--color-bg)]"
+                        style="color: var(--color-text-secondary);"
+                        aria-label="Open menu" aria-controls="sa-sidebar" :aria-expanded="sidebarOpen">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" /></svg>
+                </button>
+                <p class="text-sm font-semibold" style="color: var(--color-text);">Recrivo Platform</p>
+            </div>
+
+            <main class="px-4 py-6 sm:px-6 lg:px-8 lg:py-8 max-w-6xl w-full mx-auto animate-fade-in-up">
                 @if (session('success'))
-                    <div class="mb-6 rounded-lg px-4 py-3 text-sm"
+                    <div class="mb-6 rounded-lg px-4 py-3 text-sm animate-scale-in"
                          style="background: rgba(59,74,90,0.06); border: 1px solid rgba(59,74,90,0.2); color: var(--color-primary);">
                         {{ session('success') }}
                     </div>

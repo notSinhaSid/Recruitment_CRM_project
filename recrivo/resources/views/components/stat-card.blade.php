@@ -1,6 +1,6 @@
 @props(['label', 'value', 'delta' => null])
 
-<div class="rounded-xl p-5" style="background: var(--color-card); border: 1px solid var(--color-border);">
+<div class="rounded-xl p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md" style="background: var(--color-card); border: 1px solid var(--color-border);">
     <p class="text-xs mb-1" style="color: var(--color-text-secondary);">{{ $label }}</p>
     <p class="text-2xl font-semibold" style="color: var(--color-text);">{{ number_format($value) }}</p>
 

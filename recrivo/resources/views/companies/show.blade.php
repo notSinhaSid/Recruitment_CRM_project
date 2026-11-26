@@ -1,14 +1,14 @@
 <x-app-layout header="Client Company Details">
 
     <div class="max-w-3xl mx-auto">
-        <div class="flex items-center justify-between mb-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-6">
             <div>
-                <h2 class="text-2xl font-semibold text-[var(--color-text)]">{{ $company->name }}</h2>
+                <h2 class="text-xl sm:text-2xl font-semibold break-words text-[var(--color-text)]">{{ $company->name }}</h2>
                 <p class="text-sm text-[var(--color-text-secondary)] mt-1">{{ $company->industry ?? '—' }}</p>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <a href="{{ route('companies.edit', $company) }}"
-                    class="px-4 py-2 rounded-lg border border-[var(--color-border)] text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-bg)] transition">
+                    class="px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] text-sm font-medium text-[var(--color-text)] hover:border-[var(--color-primary)] hover:shadow-sm transition-all duration-200">
                     Edit
                 </a>
                 <a href="{{ route('companies.index') }}"
@@ -18,13 +18,13 @@
             </div>
         </div>
 
-        <div class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-8">
-            <dl class="grid grid-cols-2 gap-x-8 gap-y-6">
+        <div class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-5 sm:p-8 shadow-sm">
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 sm:gap-y-6">
                 <div>
                     <dt class="text-xs font-medium uppercase tracking-wide text-[var(--color-text-secondary)]">Website</dt>
                     <dd class="mt-1 text-sm">
                         @if ($company->website)
-                            <a href="{{ $company->website }}" target="_blank" class="text-[var(--color-primary)] hover:underline">{{ $company->website }}</a>
+                            <a href="{{ $company->website }}" target="_blank" rel="noopener" class="text-[var(--color-primary)] hover:underline break-all">{{ $company->website }}</a>
                         @else
                             <span class="text-[var(--color-text)]">—</span>
                         @endif

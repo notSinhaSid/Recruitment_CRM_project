@@ -1,17 +1,14 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h1 class="text-xl font-semibold text-[#1F2937]">Profile</h1>
-    </x-slot>
+<x-app-layout header="Profile">
 
-    <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="max-w-3xl mx-auto space-y-8">
+    <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="stagger max-w-3xl mx-auto space-y-6 sm:space-y-8">
         @csrf
         @method('PUT')
 
         {{-- Company / Tenant --}}
-        <div class="bg-white rounded-xl border border-[#E4E8EB] p-6 shadow-sm">
+        <div class="bg-white rounded-xl border border-[#E4E8EB] p-5 sm:p-6 shadow-sm">
             <h2 class="text-base font-semibold text-[#1F2937] mb-5">Company</h2>
 
-            <div class="flex items-center gap-5 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 mb-6">
                 <div class="w-16 h-16 rounded-lg bg-[#F7F8F9] border border-[#E4E8EB] overflow-hidden flex items-center justify-center shrink-0">
                     @if ($tenant->logo_path)
                         <img src="{{ Storage::url($tenant->logo_path) }}" alt="Company logo" class="w-full h-full object-cover">
@@ -19,7 +16,7 @@
                         <span class="text-xs text-[#6B7684]">No logo</span>
                     @endif
                 </div>
-                <div class="flex-1">
+                <div class="flex-1 min-w-0">
                     <x-form-field type="file" name="logo" label="Company Logo" />
                 </div>
             </div>
@@ -42,7 +39,7 @@
         </div>
 
         {{-- User account --}}
-        <div class="bg-white rounded-xl border border-[#E4E8EB] p-6 shadow-sm">
+        <div class="bg-white rounded-xl border border-[#E4E8EB] p-5 sm:p-6 shadow-sm">
             <h2 class="text-base font-semibold text-[#1F2937] mb-5">Your Account</h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -55,7 +52,7 @@
         </div>
 
         {{-- Password --}}
-        <div class="bg-white rounded-xl border border-[#E4E8EB] p-6 shadow-sm">
+        <div class="bg-white rounded-xl border border-[#E4E8EB] p-5 sm:p-6 shadow-sm">
             <h2 class="text-base font-semibold text-[#1F2937] mb-5">Change Password</h2>
             <p class="text-sm text-[#6B7684] mb-5">Leave blank to keep your current password.</p>
 
@@ -65,10 +62,10 @@
             </div>
         </div>
 
-        <div class="flex justify-end">
+        <div class="flex sm:justify-end">
             <button
                 type="submit"
-                class="px-5 py-2.5 rounded-lg bg-[#3B4A5A] text-white text-sm font-medium shadow-sm hover:shadow-md hover:bg-[#2C3844] transition"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#3B4A5A] text-white text-sm font-medium shadow-sm hover:shadow-md hover:bg-[#2C3844] active:scale-[0.98] transition-all duration-200"
             >
                 Save Changes
             </button>

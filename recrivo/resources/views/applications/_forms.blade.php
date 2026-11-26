@@ -5,7 +5,7 @@
     $selectedStage = old('stage', $a->stage ?? 'applied');
 @endphp
 
-<div class="grid grid-cols-2 gap-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
     <x-form-field name="candidate_id" label="Candidate" type="select" required>
         @if (! $a)
             <option value="">-- Select --</option>
@@ -29,7 +29,7 @@
     </x-form-field>
 </div>
 
-<div class="grid grid-cols-2 gap-5 mt-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
     <x-form-field name="stage" label="Stage" type="select" required>
         <option value="applied" @selected($selectedStage == 'applied')>Applied</option>
         <option value="screening" @selected($selectedStage == 'screening')>Screening</option>

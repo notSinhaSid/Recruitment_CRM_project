@@ -17,7 +17,7 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
 
                 <a
                     href="{{ route('candidates.index') }}"
@@ -61,7 +61,7 @@
         {{-- =========================
             OVERVIEW STATS
         ========================== --}}
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div class="stagger grid grid-cols-1 gap-4 sm:grid-cols-3">
 
             {{-- Candidates --}}
             <a
@@ -292,7 +292,7 @@
 
                     @if ($hasAny)
 
-                        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+                        <div class="stagger grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
 
                             @foreach ($allStages as $stage)
 
@@ -300,6 +300,7 @@
 
                                 <div
                                     class="rounded-lg border border-[var(--color-border)] p-3
+                                           transition-all duration-200 hover:border-[var(--color-primary)]/40 hover:shadow-sm
                                            {{ $total === 0 ? 'opacity-40' : '' }}"
                                 >
                                     <x-badge :status="$stage" />
@@ -370,7 +371,7 @@
                 </div>
 
 
-                <div class="space-y-2 p-4">
+                <div class="stagger space-y-2 p-4">
 
                     {{-- Candidates --}}
                     <a
@@ -553,12 +554,12 @@
             </div>
 
             {{-- Condensed activity feed --}}
-            <div class="divide-y divide-[var(--color-border)]">
+            <div class="stagger divide-y divide-[var(--color-border)]">
 
                 @forelse ($recentActivity->take(6) as $log)
 
                     <div
-                        class="flex items-center gap-3 px-5 py-3
+                        class="flex items-center gap-3 px-4 sm:px-5 py-3
                                transition-colors duration-200
                                hover:bg-[var(--color-bg)]"
                     >

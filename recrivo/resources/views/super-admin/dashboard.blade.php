@@ -1,21 +1,21 @@
 <x-super-admin-layout title="Dashboard — Super Admin">
 
-    <div class="flex items-center justify-between mb-8">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8">
         <div>
             <h1 class="text-xl font-semibold" style="color: var(--color-text);">Platform Overview</h1>
             <p class="text-sm mt-1" style="color: var(--color-text-secondary);">Recrivo-wide usage across all tenants.</p>
         </div>
         @if ($stats['suspended'] > 0)
-            <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium"
+            <div class="self-start sm:self-auto flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium"
                  style="background: rgba(212,99,74,0.1); color: var(--color-coral); border: 1px solid rgba(212,99,74,0.25);">
-                <span class="w-1.5 h-1.5 rounded-full" style="background: var(--color-coral);"></span>
+                <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--color-coral);"></span>
                 {{ $stats['suspended'] }} suspended {{ Str::plural('tenant', $stats['suspended']) }}
             </div>
         @endif
     </div>
 
     {{-- Stat cards with trend deltas --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="stagger grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 sm:mb-8">
         <x-stat-card
             label="Tenants"
             :value="$stats['tenants']"
@@ -39,7 +39,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         {{-- Main chart --}}
-        <div class="lg:col-span-2 rounded-xl p-6" style="background: var(--color-card); border: 1px solid var(--color-border);">
+        <div class="lg:col-span-2 rounded-xl p-4 sm:p-6" style="background: var(--color-card); border: 1px solid var(--color-border);">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <p class="text-sm font-semibold" style="color: var(--color-text);">Tenant Growth</p>
@@ -50,7 +50,7 @@
         </div>
 
         {{-- Recent tenants --}}
-        <div class="rounded-xl p-6" style="background: var(--color-card); border: 1px solid var(--color-border);">
+        <div class="rounded-xl p-4 sm:p-6" style="background: var(--color-card); border: 1px solid var(--color-border);">
             <p class="text-sm font-semibold mb-4" style="color: var(--color-text);">Recent Tenants</p>
             <div class="space-y-4">
                 @forelse ($recentTenants as $tenant)
@@ -88,6 +88,7 @@
                 chart: {
                     type: 'area',
                     height: 280,
+                    animations: { enabled: true, easing: 'easeout', speed: 600 },
                     toolbar: { show: false },
                     fontFamily: 'Inter, sans-serif',
                 },

@@ -11,7 +11,7 @@
 
     @vite('resources/css/app.css')
 </head>
-<body class="font-sans antialiased min-h-screen flex">
+<body class="font-sans antialiased min-h-dvh flex">
 
     {{-- Left: brand panel --}}
     <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-[var(--color-sidebar)]">
@@ -29,7 +29,7 @@
             <circle cx="300" cy="400" r="225" stroke="white" stroke-width="1" fill="none"/>
         </svg>
 
-        <div class="relative z-10 flex flex-col justify-center px-16 text-white">
+        <div class="relative z-10 flex flex-col justify-center px-12 xl:px-16 text-white animate-fade-in">
             <div class="mb-10">
                 <img src="{{ asset('images/recrivo-lockup-horizontal-white.png') }}" alt="Recrivo" class="h-10 w-auto">
             </div>
@@ -44,8 +44,8 @@
     </div>
 
     {{-- Right: form --}}
-    <div class="w-full lg:w-1/2 flex items-center justify-center px-6 py-12 bg-[var(--color-bg)]">
-        <div class="w-full max-w-sm">
+    <div class="w-full lg:w-1/2 flex items-center justify-center px-5 sm:px-6 py-10 sm:py-12 bg-[var(--color-bg)]">
+        <div class="w-full max-w-sm animate-fade-in-up">
 
             <div class="lg:hidden text-center mb-8">
                 <img src="{{ asset('images/recrivo-lockup-horizontal-black.png') }}" alt="Recrivo" class="h-9 w-auto mx-auto">

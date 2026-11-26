@@ -1,9 +1,9 @@
 <x-app-layout header="Application Details">
 
-    <div class="max-w-2xl">
-        <div class="flex items-center justify-between mb-6">
+    <div class="max-w-3xl mx-auto">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-6">
             <div>
-                <h2 class="text-2xl font-semibold text-[var(--color-text)]">
+                <h2 class="text-xl sm:text-2xl font-semibold break-words text-[var(--color-text)]">
                     {{ $application->candidate->first_name }} {{ $application->candidate->last_name }}
                 </h2>
                 <p class="text-sm text-[var(--color-text-secondary)] mt-1">
@@ -12,9 +12,9 @@
                     </a>
                 </p>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <a href="{{ route('applications.edit', $application) }}"
-                    class="px-4 py-2 rounded-lg border border-[var(--color-border)] text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-bg)] transition">
+                    class="px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] text-sm font-medium text-[var(--color-text)] hover:border-[var(--color-primary)] hover:shadow-sm transition-all duration-200">
                     Edit
                 </a>
                 <a href="{{ route('applications.index') }}"
@@ -24,8 +24,8 @@
             </div>
         </div>
 
-        <div class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-8">
-            <dl class="grid grid-cols-2 gap-x-8 gap-y-6 mb-6">
+        <div class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-xl p-5 sm:p-8 shadow-sm">
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 sm:gap-y-6 mb-6">
                 <div>
                     <dt class="text-xs font-medium uppercase tracking-wide text-[var(--color-text-secondary)]">Candidate</dt>
                     <dd class="mt-1 text-sm">
@@ -100,46 +100,46 @@
                 <div class="flex flex-wrap gap-2">
                     <template x-if="stage === 'applied'">
                         <button @click="transition('screening')" :disabled="loading"
-                            class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] transition disabled:opacity-50">
+                            class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] transition-all duration-200 active:scale-[0.97] disabled:opacity-50">
                             Move to Screening
                         </button>
                     </template>
                     <template x-if="stage === 'screening'">
                         <button @click="transition('interview')" :disabled="loading"
-                            class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] transition disabled:opacity-50">
+                            class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] transition-all duration-200 active:scale-[0.97] disabled:opacity-50">
                             Move to Interview
                         </button>
                     </template>
                     <template x-if="stage === 'interview'">
                         <button @click="transition('offer')" :disabled="loading"
-                            class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] transition disabled:opacity-50">
+                            class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] transition-all duration-200 active:scale-[0.97] disabled:opacity-50">
                             Move to Offer
                         </button>
                     </template>
                     <template x-if="stage === 'offer'">
                         <button @click="transition('hired')" :disabled="loading"
-                            class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] transition disabled:opacity-50">
+                            class="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] transition-all duration-200 active:scale-[0.97] disabled:opacity-50">
                             Mark Hired
                         </button>
                     </template>
 
                     <template x-if="!['hired', 'rejected', 'on_hold'].includes(stage)">
                         <button @click="transition('on_hold')" :disabled="loading"
-                            class="px-4 py-2 rounded-lg border border-[var(--color-border)] text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-bg)] transition disabled:opacity-50">
+                            class="px-4 py-2 rounded-lg border border-[var(--color-border)] text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-bg)] transition-all duration-200 active:scale-[0.97] disabled:opacity-50">
                             Put On Hold
                         </button>
                     </template>
 
                     <template x-if="stage === 'on_hold'">
                         <button @click="transition(previousStage)" :disabled="loading"
-                            class="px-4 py-2 rounded-lg border border-[var(--color-border)] text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-bg)] transition disabled:opacity-50">
+                            class="px-4 py-2 rounded-lg border border-[var(--color-border)] text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-bg)] transition-all duration-200 active:scale-[0.97] disabled:opacity-50">
                             Resume (back to <span x-text="previousStage"></span>)
                         </button>
                     </template>
 
                     <template x-if="!['hired', 'rejected'].includes(stage)">
                         <button @click="transition('rejected')" :disabled="loading"
-                            class="px-4 py-2 rounded-lg text-sm font-medium text-[var(--color-coral)] hover:bg-[var(--color-coral)]/5 transition disabled:opacity-50">
+                            class="px-4 py-2 rounded-lg text-sm font-medium text-[var(--color-coral)] hover:bg-[var(--color-coral)]/5 transition-all duration-200 active:scale-[0.97] disabled:opacity-50">
                             Reject
                         </button>
                     </template>

@@ -4,9 +4,13 @@
         x-data="{
             error: null,
             dragging: null,
+            over: null,
+            moving: false,
 
             onDrop(newStage, event) {
                 const appId = event.dataTransfer.getData('text/plain');
+                this.over = null;
+                this.dragging = null;
                 if (!appId) return;
 
                 this.error = null;
@@ -14,6 +18,7 @@
                 const url = card?.dataset.transitionUrl;
                 if (!url) return;
 
+                this.moving = true;
                 fetch(url, {
                     method: 'POST',
                     headers: {
@@ -31,6 +36,7 @@
                     window.location.reload();
                 })
                 .catch((err) => {
+                    this.moving = false;
                     this.error = err.message;
                     setTimeout(() => this.error = null, 4000);
                 });
@@ -38,12 +44,15 @@
         }"
         class="h-full"
     >
-        <div class="flex items-center justify-between mb-6">
-            <p class="text-sm text-[var(--color-text-secondary)]">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <p class="text-sm text-[var(--color-text-secondary)] pointer-coarse:hidden">
                 Drag a card to move it forward, put it on hold, or reject it.
             </p>
+            <p class="text-sm text-[var(--color-text-secondary)] hidden pointer-coarse:block">
+                Swipe across stages. Tap a card to change its stage.
+            </p>
             <a href="{{ route('applications.create') }}"
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] transition">
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white text-sm font-medium hover:bg-[var(--color-primary-light)] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 5v14M5 12h14" />
                 </svg>
@@ -51,10 +60,17 @@
             </a>
         </div>
 
-        <div x-show="error" x-transition x-text="error"
+        <div x-show="moving" x-cloak x-transition.opacity
+             class="mb-4 flex items-center gap-2 text-sm text-[var(--color-text-secondary)]">
+            <svg class="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+            Moving application...
+        </div>
+
+        <div x-show="error" x-cloak x-transition x-text="error"
              class="mb-4 rounded-lg border border-[var(--color-coral)]/30 bg-[var(--color-coral)]/5 px-4 py-3 text-sm text-[var(--color-coral)]"></div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="stagger flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-3 scroll-thin
+                    sm:grid sm:grid-cols-2 sm:overflow-visible sm:snap-none sm:mx-0 sm:px-0 sm:pb-0 md:grid-cols-3 xl:grid-cols-4">
             @php
                 $stages = [
                     'applied' => 'Applied',
@@ -69,8 +85,11 @@
 
             @foreach ($stages as $key => $label)
                 <div
-                    class="flex flex-col min-h-0 bg-[var(--color-bg)] border border-[var(--color-border)] rounded-xl"
-                    @dragover.prevent
+                    class="flex flex-col min-h-0 w-[80vw] max-w-xs shrink-0 snap-start sm:w-auto sm:max-w-none
+                           bg-[var(--color-bg)] border border-[var(--color-border)] rounded-xl transition-all duration-200"
+                    :class="over === '{{ $key }}' ? 'border-[var(--color-primary)] ring-4 ring-[var(--color-primary)]/10 bg-[var(--color-primary)]/5' : ''"
+                    @dragover.prevent="over = '{{ $key }}'"
+                    @dragleave.self="over = null"
                     @drop.prevent="onDrop('{{ $key }}', $event)"
                 >
                     <div class="flex items-center justify-between px-4 py-4 border-b border-[var(--color-border)] shrink-0">
@@ -80,14 +99,16 @@
                         </span>
                     </div>
 
-                    <div class="p-3 space-y-3 overflow-y-auto max-h-[calc(100vh-22rem)]">
+                    <div class="p-3 space-y-3 overflow-y-auto scroll-thin max-h-[60vh] lg:max-h-[calc(100vh-22rem)]">
                         @forelse ($applicationsByStage[$key] ?? [] as $application)
                             <div
                                 id="app-card-{{ $application->id }}"
                                 draggable="true"
-                                @dragstart="$event.dataTransfer.setData('text/plain', '{{ $application->id }}')"
+                                @dragstart="dragging = {{ $application->id }}; $event.dataTransfer.effectAllowed = 'move'; $event.dataTransfer.setData('text/plain', '{{ $application->id }}')"
+                                @dragend="dragging = null; over = null"
+                                :class="dragging === {{ $application->id }} ? 'opacity-40 scale-[0.98]' : ''"
                                 data-transition-url="{{ route('applications.transition', $application) }}"
-                                class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-lg p-4 cursor-grab active:cursor-grabbing hover:shadow-sm transition"
+                                class="bg-[var(--color-card)] border border-[var(--color-border)] rounded-lg p-4 cursor-grab active:cursor-grabbing hover:shadow-md hover:-translate-y-0.5 hover:border-[var(--color-primary)]/30 transition-all duration-200"
                             >
                                 <a href="{{ route('applications.show', $application) }}" class="block">
                                     <p class="text-sm font-semibold text-[var(--color-text)] truncate">
